@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -11,143 +12,261 @@ import "swiper/css/autoplay";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 
-import Navbar from "./components/Navbar";
+import { db } from "./firebase";
+import { collection, getDocs } from "firebase/firestore";
+import Link from "next/link";
 export default function Home() {
+  const [services, setServices] = useState<any[]>([]);
 
   useEffect(() => {
   AOS.init({
     duration: 1000,
     once: true,
   });
+
+  const loadServices = async () => {
+  const snapshot = await getDocs(collection(db, "services"));
+  const data = snapshot.docs.map((doc) => ({
+    id: doc.id,
+    ...doc.data(),
+  }));
+
+  setServices(data);
+};
+
+loadServices();
 }, []);
   return (
     <main
     id="home"
+    className="animated-bg"
       style={{
-        background: "#f8fbff",
-        minHeight: "100vh",
-        fontFamily: "Arial, sans-serif",
-        padding: "80px 40px",
-        textAlign: "center",
+minHeight: "100vh",
+fontFamily: "Arial, sans-serif",
+paddingTop: "80px",
+paddingRight: "20px",
+paddingBottom: "40px",
+paddingLeft: "20px",
+textAlign: "center",
+overflowX: "hidden",
+position: "relative",
       }}
     >
-      <Navbar />
+
+      <div className="glow1"></div>
+<div className="glow2"></div>
+<div className="glow3"></div>
+
       
-      <h1
-      className="hero"
-        style={{
-          fontSize: "64px",
-          color: "#0f172a",
-          fontWeight: "bold",
-        }}
-      >
-        <span className="typing">
-        🚀 Get Your Dream Job Faster with a Professional Resume
-        </span>
-      </h1>
-
-      <p
-        style={{
-          fontSize: "22px",
-          color: "#555",
-          marginTop: "20px",
-        }}
-      >
-        Create an ATS-friendly Resume, optimize your LinkedIn
-        & Naukri profile, and increase your interview chances.
-      </p>
-
-      <p
-        style={{
-          color: "#2563EB",
-          fontSize: "18px",
-          fontWeight: "bold",
-          marginTop: "10px",
-        }}
-      >
-        Trusted by Job Seekers Across India 🇮🇳
-      </p>
-
-      <a
-        href="https://wa.me/918429662753"
-        style={{
-          display: "inline-block",
-          marginTop: "30px",
-          background: "#25D366",
-          color: "white",
-          padding: "16px 35px",
-          borderRadius: "10px",
-          textDecoration: "none",
-          fontSize: "20px",
-          fontWeight: "bold",
-        }}
-      >
-        🚀 Get Started on WhatsApp
-        
-      </a>
-
-      {/* Services Section */}
-
-<div id="services"
+   <div
   style={{
-    marginTop: "80px",
     display: "flex",
-    justifyContent: "center",
-    gap: "25px",
+    justifyContent: "space-between",
+    alignItems: "center",
     flexWrap: "wrap",
+    gap: "30px",
+    maxWidth: "1200px",
+    margin: "40px auto",
+    position: "relative",
+    zIndex: 2,
   }}
 >
-  <div
-  data-aos="fade-up"
-    style={{
-      background: "#ffffff",
-      padding: "30px",
-      width: "250px",
-      borderRadius: "15px",
-      boxShadow: "0 5px 15px rgba(0,0,0,0.1)",
-    }}
-  >
-    <h2 style={{ color: "#111827" }}>📄 ATS Resume</h2>
-    <p style={{ color: "#4B5563" }}>Professional Resume for Jobs</p>
-    <h3 style={{ color: "#2563EB" }}>₹399</h3>
+  {/* Left Side */}
+ <div
+  style={{
+    flex: 1,
+    minWidth: "300px",
+    textAlign: "left",
+  }}
+>
+    <p
+      style={{
+        color: "#22C55E",
+        fontWeight: "bold",
+        fontSize: "18px",
+        letterSpacing: "2px",
+      }}
+    >
+      🚀 CAREER ACCELERATOR
+    </p>
+
+    <h1
+      style={{
+        fontSize: "clamp(42px,7vw,72px)",
+        color: "#F8FAFC",
+        fontWeight: "900",
+        lineHeight: "1.15",
+        
+      }}
+    >
+      Professional ATS Resume <br />
+      <span style={{ color: "#22C55E" }}>
+        Get Hired Faster.
+      </span>
+    </h1>
+
+    <p
+      style={{
+        color: "#CBD5E1",
+        fontSize: "20px",
+        marginTop: "20px",
+        lineHeight: "1.8",
+        maxWidth: "600px",
+      }}
+    >
+      ATS Resume, LinkedIn Optimization &
+      Naukri Profile that help you get more interviews.
+    </p>
+
+    <div
+      style={{
+        display: "flex",
+        gap: "15px",
+        marginTop: "35px",
+        flexWrap: "wrap",
+      }}
+    >
+      <Link href="/order">
+        <button
+          style={{
+            background: "#2563EB",
+            color: "#fff",
+            padding: "16px 32px",
+            borderRadius: "50px",
+            border: "none",
+            fontWeight: "bold",
+            cursor: "pointer",
+          }}
+        >
+          Order Now
+        </button>
+      </Link>
+
+      <a href="#services">
+        <button
+          style={{
+            background: "transparent",
+            color: "#fff",
+            padding: "16px 32px",
+            borderRadius: "50px",
+            border: "2px solid #2563EB",
+            fontWeight: "bold",
+            cursor: "pointer",
+          }}
+        >
+          View Services
+        </button>
+      </a>
+    </div>
   </div>
 
-  <div
-  data-aos="fade-up"
-  data-aos-delay="150"
-    style={{
-      background: "#ffffff",
-      padding: "30px",
-      width: "250px",
-      borderRadius: "15px",
-      boxShadow: "0 5px 15px rgba(0,0,0,0.1)",
-    }}
-  >
-    <h2 style={{ color: "#111827" }}>💼 LinkedIn Profile</h2>
-    <p style={{ color: "#4B5563" }}>Complete LinkedIn 
-     Optimization</p>
-    <h3 style={{ color: "#2563EB" }}>₹599</h3>
-  </div>
-
-  <div
-  data-aos="fade-up"
-  data-aos-delay="300"
-    style={{
-      background: "#ffffff",
-      padding: "30px",
-      width: "250px",
-      borderRadius: "15px",
-      boxShadow: "0 5px 15px rgba(0,0,0,0.1)",
-    }}
-  >
-    <h2 style={{ color: "#111827" }}>🎯 Naukri Profile</h2>
-    <p style={{ color: "#4B5563" }}>Profile Setup &
-     Optimization</p>
-    <h3 style={{ color: "#2563EB" }}>₹499</h3>
+  {/* Right Side */}
+ <div
+  className="hero-image"
+ style={{
+  flex: 1,
+  minWidth: "300px",
+  display: "flex",
+  justifyContent: "center",
+}}
+>
+    <img
+  src="/hero.png"
+  alt="Resume"
+  className="hero-img"
+  style={{
+    width: "100%",
+    maxWidth: "500px",
+    height: "auto",
+    borderRadius: "24px",
+    boxShadow: "0 25px 80px rgba(37,99,235,.25)",
+  }}
+/>
   </div>
 </div>
 
-<div id="pricing"
+<div
+  style={{
+    position: "absolute",
+    top: "120px",
+    left: "-120px",
+    width: "300px",
+    height: "300px",
+    background: "#2563EB",
+    borderRadius: "50%",
+    opacity: 0.25,
+    filter: "blur(90px)",
+    zIndex: 0,
+  }}
+/>
+
+<div
+  style={{
+    position: "absolute",
+    bottom: "120px",
+    right: "-120px",
+    width: "350px",
+    height: "350px",
+    background: "#22C55E",
+    borderRadius: "50%",
+    opacity: 0.2,
+    filter: "blur(100px)",
+    zIndex: 0,
+  }}
+/>
+
+      {/* Services Section */}
+
+ <div
+  style={{
+    marginTop: "70px",
+    textAlign: "center",
+  }}
+>
+  <p
+    style={{
+      color: "#94A3B8",
+      letterSpacing: "2px",
+      fontWeight: "bold",
+      marginBottom: "25px",
+    }}
+  >
+    TRUSTED BY JOB SEEKERS ACROSS INDIA 🇮🇳
+  </p>
+
+  <div
+    style={{
+      display: "flex",
+      justifyContent: "center",
+      flexWrap: "wrap",
+      gap: "20px",
+    }}
+  >
+    {[
+      "ATS Friendly",
+      "24 Hour Delivery",
+      "Unlimited Revisions",
+      "1000+ Happy Customers",
+    ].map((item) => (
+      <div
+        key={item}
+        style={{
+          background: "rgba(255,255,255,0.08)",
+          border: "1px solid rgba(255,255,255,0.1)",
+          backdropFilter: "blur(12px)",
+          padding: "15px 25px",
+          borderRadius: "50px",
+          color: "#FFFFFF",
+          fontWeight: "bold",
+        }}
+      >
+        ✅ {item}
+      </div>
+    ))}
+  </div>
+</div>     
+
+<div
   style={{
     marginTop: "80px",
     textAlign: "center",
@@ -155,143 +274,105 @@ export default function Home() {
 >
   <h2
     style={{
-      fontSize: "40px",
-      color: "#111827",
-      marginBottom: "10px",
+      fontSize: "42px",
+      color: "#fff",
+      fontWeight: "bold",
     }}
   >
-    💰 Our Pricing
+    Our Services
   </h2>
 
   <p
     style={{
+      color: "#CBD5E1",
       fontSize: "18px",
-      color: "#555",
+      marginBottom: "40px",
     }}
   >
-    Affordable plans for everyone
+    Choose the perfect career service to boost your chances of getting hired.
   </p>
 </div>
 
 <div
+  id="services"
   style={{
+    marginTop: "80px",
     display: "flex",
     justifyContent: "center",
+    alignItems: "stretch",
     gap: "25px",
-    marginTop: "40px",
     flexWrap: "wrap",
   }}
 >
-  <div
-  className="price-card" 
-  onMouseEnter={(e) => {
-    e.currentTarget.style.transform = "scale(1.05)";
-    e.currentTarget.style.boxShadow = "0 20px 40px rgba(0,0,0,0.2)";
-  }}
-  onMouseLeave={(e) => {
-    e.currentTarget.style.transform = "scale(1)";
-    e.currentTarget.style.boxShadow = "0 5px 15px rgba(0,0,0,0.1)";
-  }}
-   data-aos="zoom-in"
-  style={{ background: "#fff", padding: "25px", width: "250px", borderRadius: "15px", boxShadow: "0 5px 15px rgba(0,0,0,0.1)" }}>
-    <h3 style={{ color: "#111827" }}>📄 ATS Resume</h3>
-    <p style={{ color: "#4B5563" }}>Professional Resume</p>
-    <h2 style={{ color: "#2563EB" }}>₹399</h2>
-    <a
-    className="glow-btn"
-
-  href="https://wa.me/918429662753?text=Hi%20I%20want%20to%20order%20ATS%20Resume"
-  target="_blank"
-  rel="noopener noreferrer"
+ {services.map((service) => (
+  <motion.div
+  className="service-card"
+    key={service.id}
+    initial={{ opacity: 0, y: 40 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.1 }}
+    whileHover={{ scale: 1.05, y: -8 }}
+    data-aos="fade-up"
+    style={{
+  background: "rgba(255,255,255,0.08)",
+  backdropFilter: "blur(18px)",
+  border: "1px solid rgba(255,255,255,0.15)",
+  padding: "30px",
+  width: "100%",
+  maxWidth: "320px",
+  borderRadius: "20px",
+  boxShadow: "0 20px 40px rgba(0,0,0,0.35)",
+}}
+  >
+      <img
+  src={service.image}
+  alt={service.service}
+   onError={() => console.log("Image failed:", service.image)}
+  onLoad={() => console.log("Image loaded")}
   style={{
-    display: "inline-block",
-    marginTop: "15px",
-    background: "#2563EB",
-    color: "white",
-    padding: "10px 20px",
-    borderRadius: "8px",
-    textDecoration: "none",
-    fontWeight: "bold",
-    cursor: "pointer",
-    fontSize: "18px",
-    boxShadow: "0 8px 20px rgba(37,99,235,0.3)",
+    width: "100%",
+    height: "180px",
+    objectFit: "cover",
+    borderRadius: "10px",
+    marginBottom: "15px",
   }}
->
-  Order Now
-</a>
-  </div>
+/>
 
-  <div
-  className="price-card"
-  onMouseEnter={(e) => {
-    e.currentTarget.style.transform = "scale(1.05)";
-    e.currentTarget.style.boxShadow = "0 20px 40px rgba(0,0,0,0.2)";
-  }}
-  onMouseLeave={(e) => {
-    e.currentTarget.style.transform = "scale(1)";
-    e.currentTarget.style.boxShadow = "0 5px 15px rgba(0,0,0,0.1)";
-  }}
-   data-aos="zoom-in"
-  data-aos-delay="150"
-   style={{ background: "#fff", padding: "25px", width: "250px", borderRadius: "15px", boxShadow: "0 5px 15px rgba(0,0,0,0.1)" }}>
-    <h3 style={{ color: "#111827" }}>💼 LinkedIn Profile</h3>
-    <p style={{ color: "#4B5563" }}>Complete LinkedIn 
-     Optimization</p>
-    <h2 style={{ color: "#2563EB" }}>₹599</h2>
-    <a
-    className="glow-btn"
+      <h2 style={{ color: "#FFFFFF" }}>{service.service}</h2>
 
-  href="https://wa.me/918429662753?text=Hi%20I%20want%20to%20order%20LinkedIn%20Profile"
-  style={{
-    display: "inline-block",
-    marginTop: "15px",
-    background: "#2563EB",
-    color: "white",
-    padding: "10px 20px",
-    borderRadius: "8px",
-    textDecoration: "none",
-    fontWeight: "bold",
-  }}
->
-  Order Now
-</a>
-  </div>
+      <p style={{ color: "#CBD5E1" }}>
+        {service.description}
+      </p>
 
-  <div
-  className="price-card"
-  onMouseEnter={(e) => {
-    e.currentTarget.style.transform = "scale(1.05)";
-    e.currentTarget.style.boxShadow = "0 20px 40px rgba(0,0,0,0.2)";
-  }}
-  onMouseLeave={(e) => {
-    e.currentTarget.style.transform = "scale(1)";
-    e.currentTarget.style.boxShadow = "0 5px 15px rgba(0,0,0,0.1)";
-  }}
-  data-aos="zoom-in"
-  data-aos-delay="300"
-  style={{ background: "#fff", padding: "25px", width: "250px", borderRadius: "15px", boxShadow: "0 5px 15px rgba(0,0,0,0.1)" }}>
-    <h3 style={{ color: "#111827" }}>🎯 Naukri Profile</h3>
-    <p style={{ color: "#4B5563" }}>Profile Setup & Optimization</p>
-    <h2 style={{ color: "#2563EB" }}>₹499</h2>
-    <a
-    className="glow-btn"
+      <h3 style={{ color: "#2563EB" }}>
+        ₹{service.price}
+      </h3>
+
+      <Link href={`/order?service=${encodeURIComponent(service.service)}`}>
+  <button
+  className="premium-btn"
+    style={{
+      marginTop: "15px",
+      width: "100%",
+      background: "#2563EB",
+      color: "#fff",
+      padding: "12px",
+      border: "none",
+      borderRadius: "10px",
+      fontWeight: "bold",
+      cursor: "pointer",
+    }}
+  >
+    Order Now
+  </button>
+</Link>
+
+    </motion.div>
     
-  href="https://wa.me/918429662753?text=Hi%20I%20want%20to%20order%20Naukri%20Profile"
-  style={{
-    display: "inline-block",
-    marginTop: "15px",
-    background: "#2563EB",
-    color: "white",
-    padding: "10px 20px",
-    borderRadius: "8px",
-    textDecoration: "none",
-    fontWeight: "bold",
-  }}
->
-  Order Now
-</a>
-  </div>
+  ))}
 </div>
+
 
 <div
   style={{
@@ -299,7 +380,7 @@ export default function Home() {
     textAlign: "center",
   }}
 >
-  <h2 style={{ fontSize: "40px", color: "#111827" }}>
+  <h2 style={{ fontSize: "40px", color: "#FFFFFF" }}>
     ⭐ Customer Reviews
   </h2>
 
@@ -362,7 +443,7 @@ export default function Home() {
     textAlign: "center",
   }}
 >
-  <h2 style={{ fontSize: "40px", color: "#111827" }}>
+  <h2 style={{ fontSize: "40px", color: "#FFFFFF" }}>
     ⭐ Why Choose Us
   </h2>
 
@@ -375,23 +456,130 @@ export default function Home() {
       flexWrap: "wrap",
     }}
   >
-    <div style={{ width: "220px", padding: "20px", background: "#fff",color: "#111827", borderRadius: "12px", boxShadow: "0 5px 15px rgba(0,0,0,0.1)" }}>
+    <motion.div
+     initial={{ opacity: 0, y: 30 }}
+       whileInView={{ opacity: 1, y: 0 }}
+       viewport={{ once: true }}
+       transition={{ duration: 0.25 }}
+      whileHover={{ scale: 1.08, y: -8 }}
+        style={{
+      width: "220px", padding: "20px", background: "#fff",color: "#111827", borderRadius: "12px", boxShadow: "0 5px 15px rgba(0,0,0,0.1)" }}>
       ⚡<br />
       Fast Delivery
-    </div>
+    </motion.div>
 
-    <div style={{ width: "220px", padding: "20px", background: "#fff",color: "#111827", borderRadius: "12px", boxShadow: "0 5px 15px rgba(0,0,0,0.1)" }}>
+    <motion.div
+     initial={{ opacity: 0, y: 30 }}
+       whileInView={{ opacity: 1, y: 0 }}
+       viewport={{ once: true }}
+       transition={{ duration: 0.25 }}
+      whileHover={{ scale: 1.08, y: -8 }}
+        style={{
+      width: "220px", padding: "20px", background: "#fff",color: "#111827", borderRadius: "12px", boxShadow: "0 5px 15px rgba(0,0,0,0.1)" }}>
       ✅<br />
       ATS Friendly Resume
-    </div>
+    </motion.div>
 
-    <div style={{ width: "220px", padding: "20px", background: "#fff",color: "#111827", borderRadius: "12px", boxShadow: "0 5px 15px rgba(0,0,0,0.1)" }}>
+    <motion.div
+     initial={{ opacity: 0, y: 30 }}
+       whileInView={{ opacity: 1, y: 0 }}
+       viewport={{ once: true }}
+       transition={{ duration: 0.25 }}
+      whileHover={{ scale: 1.08, y: -8 }}
+        style={{
+      width: "220px", padding: "20px", background: "#fff",color: "#111827", borderRadius: "12px", boxShadow: "0 5px 15px rgba(0,0,0,0.1)" }}>
       💬<br />
       24×7 Support
-    </div>
+    </motion.div>
   </div>
 </div>
 
+<div
+  style={{
+    marginTop: "80px",
+    display: "flex",
+    justifyContent: "center",
+    gap: "30px",
+    flexWrap: "wrap",
+  }}
+>
+  {[
+    { number: "1000+", title: "Happy Customers" },
+    { number: "24 Hr", title: "Fast Delivery" },
+    { number: "98%", title: "Success Rate" },
+    { number: "4.9★", title: "Customer Rating" },
+  ].map((item) => (
+    <div
+      key={item.title}
+      style={{
+        background: "rgba(255,255,255,0.08)",
+        backdropFilter: "blur(15px)",
+        border: "1px solid rgba(255,255,255,0.1)",
+        width: "220px",
+        padding: "30px",
+        borderRadius: "20px",
+        textAlign: "center",
+      }}
+    >
+      <h2
+        style={{
+          color: "#22C55E",
+          fontSize: "42px",
+          marginBottom: "10px",
+        }}
+      >
+        {item.number}
+      </h2>
+
+      <p
+        style={{
+          color: "#CBD5E1",
+          fontSize: "18px",
+        }}
+      >
+        {item.title}
+      </p>
+    </div>
+  ))}
+</div>
+<div
+  style={{
+    marginTop: "80px",
+    background: "#1F2937",
+    padding: "60px 40px",
+    borderRadius: "20px",
+    border: "1px solid rgba(255,255,255,0.1)",
+    textAlign: "center",
+    maxWidth: "1100px",
+    marginLeft: "auto",
+    marginRight: "auto",
+  }}
+>
+  <h2
+    style={{
+      fontSize: "42px",
+      color: "#FFFFFF",
+      marginBottom: "20px",
+    }}
+  >
+    About Resuvia
+  </h2>
+
+  <p
+    style={{
+      fontSize: "19px",
+      color: "#CBD5E1",
+      lineHeight: "1.9",
+      maxWidth: "850px",
+      margin: "auto",
+    }}
+  >
+    Resuvia helps job seekers create professional ATS-friendly resumes,
+    optimize LinkedIn profiles, and build powerful Naukri profiles that
+    increase interview opportunities. Our mission is to help you get hired
+    faster with affordable, high-quality career services.
+  </p>
+</div>
 <div
   style={{
     marginTop: "80px",
@@ -401,7 +589,7 @@ export default function Home() {
     textAlign: "left",
   }}
 >
-  <h2 style={{ textAlign: "center", fontSize: "40px", color: "#111827" }}>
+  <h2 style={{ textAlign: "center", fontSize: "40px", color: "#FFFFFF" }}>
     ❓ Frequently Asked Questions
   </h2>
 
@@ -433,54 +621,143 @@ export default function Home() {
 </div>
 
 <div
-  id="contact"
   style={{
     marginTop: "80px",
+    padding: "50px 30px",
+    borderRadius: "25px",
+    background: "rgba(255,255,255,0.08)",
+    backdropFilter: "blur(18px)",
+    border: "1px solid rgba(255,255,255,0.12)",
+    boxShadow: "0 20px 40px rgba(0,0,0,0.35)",
     textAlign: "center",
-    background: "#111827",
-    color: "white",
-    padding: "50px",
-    borderRadius: "15px",
+    maxWidth: "1000px",
+    marginLeft: "auto",
+    marginRight: "auto",
   }}
 >
-  <h2>📞 Contact Us</h2>
-
-  <p>Phone: +91 918429662753</p>
-
-  <p>Email: support@resuvia.com</p>
-
-  <a
-    href="https://wa.me/918429662753"
-    target="_blank"
-    rel="noopener noreferrer"
+  <h2
     style={{
-      color: "white",
-      textDecoration: "none",
+      color: "#FFFFFF",
+      fontSize: "42px",
       fontWeight: "bold",
+      marginBottom: "15px",
     }}
   >
-    WhatsApp Us
-  </a>
+    🚀 Ready to Start Your Career?
+  </h2>
+
+  <p
+    style={{
+      color: "#CBD5E1",
+      fontSize: "18px",
+      maxWidth: "650px",
+      margin: "0 auto 30px",
+      lineHeight: "1.8",
+    }}
+  >
+    Get a Professional ATS Resume, LinkedIn Optimization and Naukri Profile
+    created by experts and increase your interview chances.
+  </p>
+
+  <Link href="/order">
+    <button
+      style={{
+        background: "#2563EB",
+        color: "#fff",
+        border: "none",
+        borderRadius: "50px",
+        padding: "16px 40px",
+        fontSize: "18px",
+        fontWeight: "bold",
+        cursor: "pointer",
+        boxShadow: "0 10px 25px rgba(37,99,235,0.4)",
+      }}
+    >
+      🚀 Order Now
+    </button>
+  </Link>
 </div>
 
 <footer
   style={{
-    background: "#0F172A",
-    color: "white",
-    textAlign: "center",
-    padding: "25px",
-    marginTop: "60px",
+    marginTop: "80px",
+    background: "rgba(2,6,23,0.85)",
+backdropFilter: "blur(18px)",
+    borderTop: "1px solid rgba(255,255,255,0.08)",
+    padding: "60px 30px 30px",
+    color: "#CBD5E1",
+    boxShadow: "0 -10px 40px rgba(37,99,235,0.12)",
   }}
 >
-  <h3>🚀 Resuvia</h3>
+  <div
+    style={{
+      display: "flex",
+      justifyContent: "space-between",
+      flexWrap: "wrap",
+      gap: "40px",
+      maxWidth: "1200px",
+      margin: "0 auto",
+    }}
+  >
+    {/* Company */}
+    <div style={{ flex: 1, minWidth: "250px" }}>
+      <h2
+  style={{
+    color: "#fff",
+    marginBottom: "15px",
+    fontSize: "30px",
+    fontWeight: "800",
+    letterSpacing: "1px",
+  }}
+>
+  🚀 Resuvia
+</h2>
 
-  <p>Professional Resume & Career Services</p>
+      <p style={{ lineHeight: "1.8" }}>
+        Professional ATS Resume, LinkedIn Optimization &
+        Naukri Profile Services.
+      </p>
 
-  <p>📞 +91 918429662753</p>
+      <p style={{ marginTop: "15px" }}>📞 +91 918429662753</p>
+      <p>📧 support@resuvia.com</p>
+    </div>
 
-  <p>📧 support@resuvia.com</p>
+    {/* Services */}
+    <div style={{ minWidth: "180px" }}>
+      <h3 style={{ color: "#fff" }}>Services</h3>
 
-  <p style={{ marginTop: "20px", color: "#94A3B8" }}>
+      <p>ATS Resume</p>
+      <p>LinkedIn Profile</p>
+      <p>Naukri Profile</p>
+      <p>Premium Combo</p>
+    </div>
+
+    {/* Quick Links */}
+    <div style={{ minWidth: "220px" }}>
+      <h3 style={{ color: "#fff" }}>Quick Links</h3>
+
+      <p><Link href="/">Home</Link></p>
+      <p><Link href="/order">Order</Link></p>
+      <p><Link href="/privacy">Privacy Policy</Link></p>
+      <p><Link href="/terms">Terms & Conditions</Link></p>
+      <p><Link href="/refund">Refund Policy</Link></p>
+    </div>
+  </div>
+
+  <hr
+    style={{
+      margin: "35px 0",
+      border: "none",
+      borderTop: "1px solid rgba(255,255,255,0.1)",
+    }}
+  />
+
+  <p
+    style={{
+      textAlign: "center",
+      color: "#94A3B8",
+    }}
+  >
     © 2026 Resuvia. All Rights Reserved.
   </p>
 </footer>
